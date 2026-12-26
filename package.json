@@ -1,0 +1,74 @@
+{
+	"name": "@grod56/react-utils",
+	"version": "1.0.0",
+	"description": "Personal miscellaneous utilities based for my React projects",
+	"keywords": [
+		"react",
+		"typescript",
+		"utilities",
+		"mvc-react",
+		"mvc"
+	],
+	"homepage": "https://github.com/Grod56/react-utils#readme",
+	"bugs": {
+		"url": "https://github.com/Grod56/react-utils/issues"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+github.com/Grod56/react-utils.git"
+	},
+	"license": "MIT",
+	"author": "Garikai Gumbo",
+	"type": "module",
+	"module": "./dist/index.mjs",
+	"main": "./dist/index.cjs",
+	"types": "./dist/index.d.ts",
+	"files": [
+		"dist/**/*"
+	],
+	"exports": {
+		".": {
+			"import": "./dist/index.mjs",
+			"require": "./dist/index.cjs",
+			"types": "./dist/index.d.ts"
+		}
+	},
+	"scripts": {
+		"clean": "del-cli ./dist",
+		"build": "npm run clean && rollup -c",
+		"prepack": "npm run build",
+		"prepublishOnly": "npm test",
+		"test": "jest",
+		"test:cov": "jest --coverage --coverageReporters='json-summary' --coverageProvider='v8'",
+		"lint:native": "tsc --noEmit",
+		"format": "prettier --write .",
+		"check:src": "npm run lint:native && npm run test"
+	},
+	"peerDependencies": {
+		"react": "^19.1.0",
+		"@mvc-react/stateful": "^3.11.0"
+	},
+	"devDependencies": {
+		"@mvc-react/components": "^2.2.0",
+		"@mvc-react/mvc": "^4.0.1",
+		"@rollup/plugin-typescript": "^12.1.2",
+		"@testing-library/dom": "^10.4.0",
+		"@testing-library/jest-dom": "^6.6.3",
+		"@testing-library/react": "^16.3.0",
+		"@types/jest": "^29.5.14",
+		"@types/node": "^22.19.17",
+		"@types/react": "^19.1.4",
+		"del-cli": "^6.0.0",
+		"globals": "^17.6.0",
+		"jest": "^29.7.0",
+		"jest-environment-jsdom": "^29.7.0",
+		"rollup": "^4.40.2",
+		"rollup-plugin-delete": "^3.0.1",
+		"rollup-plugin-dts": "^6.2.1",
+		"rollup-plugin-sourcemaps": "^0.6.3",
+		"ts-jest": "^29.3.4",
+		"ts-node": "^10.9.2",
+		"tslib": "^2.8.1",
+		"typescript": "^6.0.3"
+	}
+}
