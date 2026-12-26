@@ -1,2 +1,2 @@
 # mvc-react-utils
-Personal miscellaneous utilities based on mvc-react
+Personal miscellaneous utilities based for my React projects
