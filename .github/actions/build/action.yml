@@ -27,7 +27,7 @@ runs:
           shell: bash
           run: |
               echo Running Format Check
-              npx prettier --check src/**"
+              npx prettier --check src/**
 
         - name: Run Build
           shell: bash

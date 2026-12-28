@@ -12,8 +12,9 @@ export type ReplaceModelViewPropertyType<
 	V extends ModelView = ModelView,
 > = {
 	[A in keyof M]: A extends "modelView"
-		? | ReplacePropertyType<NonNullable<M[A]>, P, T>
-			| Exclude<M[A], NonNullable<M[A]>>
+		?
+				| ReplacePropertyType<NonNullable<M[A]>, P, T>
+				| Exclude<M[A], NonNullable<M[A]>>
 		: M[A];
 };
 
@@ -73,10 +74,10 @@ export type ShareData = {
 	text?: string;
 };
 
-export type Options<T extends Record<string, unknown>> = {
-	options?: Partial<T>;
-};
-
 export type StatusNotification = Notification<
 	"success" | "pending" | "info" | "failure"
 >;
+
+export type Options<T extends Record<string, unknown>> = {
+	options?: Partial<T>;
+};
