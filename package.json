@@ -45,8 +45,8 @@
 		"check:src": "npm run lint:native && npm run test"
 	},
 	"peerDependencies": {
-		"react": "^19.1.0",
-		"@mvc-react/stateful": "^3.11.0"
+		"@mvc-react/stateful": "^3.11.0",
+		"react": "^19.1.0"
 	},
 	"devDependencies": {
 		"@mvc-react/components": "^2.2.0",
@@ -70,5 +70,9 @@
 		"ts-node": "^10.9.2",
 		"tslib": "^2.8.1",
 		"typescript": "^6.0.3"
+	},
+	"dependencies": {
+		"browser-image-compression": "^2.0.2",
+		"unique-names-generator": "^4.7.1"
 	}
 }
