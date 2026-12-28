@@ -42,7 +42,7 @@ export function useFileSelector(
 			file: null,
 			type: options?.type,
 		},
-	);
+	) satisfies FileSelectorModel;
 
 	return model;
 }
