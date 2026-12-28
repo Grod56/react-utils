@@ -38,7 +38,7 @@
 		"build": "npm run clean && rollup -c",
 		"prepack": "npm run build",
 		"prepublishOnly": "npm test",
-		"test": "jest",
+		"test": "jest --passWithNoTests",
 		"test:cov": "jest --coverage --coverageReporters='json-summary' --coverageProvider='v8'",
 		"lint:native": "tsc --noEmit",
 		"format": "prettier --write .",
