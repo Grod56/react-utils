@@ -20,8 +20,6 @@ jobs:
     publish:
         name: "Publish"
         runs-on: ubuntu-latest
-        defaults:
-            run:
 
         steps:
             - uses: actions/checkout@v6
