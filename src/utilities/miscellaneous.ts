@@ -1,5 +1,5 @@
 import { createHash } from "crypto";
-import { ShareData } from "./types";
+import { ShareData } from "./types.js";
 import {
 	names,
 	colors,

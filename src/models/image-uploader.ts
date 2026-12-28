@@ -1,7 +1,7 @@
-import { InputModelInteraction, InteractiveModel } from "@mvc-react/mvc";
-import { Notification, Unravel } from "../utilities/types";
-import { FileUploaderModelView } from "./file-uploader";
-import { ImageProcessorModelView } from "./image-processor";
+import type { InputModelInteraction, InteractiveModel } from "@mvc-react/mvc";
+import type { Notification, Unravel } from "../utilities/types.js";
+import { FileUploaderModelView } from "./file-uploader.js";
+import { ImageProcessorModelView } from "./image-processor.js";
 
 export type ImageUploaderModelView = Unravel<
 	Omit<ImageProcessorModelView, "notification"> &

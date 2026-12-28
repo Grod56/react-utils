@@ -7,7 +7,7 @@ import {
 	FileSelectorModelInteraction,
 	FileSelectorModelView,
 	FileType,
-} from "../models/file-selector";
+} from "../models/file-selector.js";
 
 function fileSelectorVIInterface(selectCallback?: (file: File) => void) {
 	return {

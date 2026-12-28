@@ -1,4 +1,4 @@
-import { InputModelInteraction, InteractiveModel } from "@mvc-react/mvc";
+import type { InputModelInteraction, InteractiveModel } from "@mvc-react/mvc";
 
 export type FileType = "image" | "audio" | "video";
 

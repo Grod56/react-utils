@@ -1,5 +1,5 @@
 import { InputModelInteraction, InteractiveModel } from "@mvc-react/mvc";
-import { Notification } from "../utilities/types.js";
+import type { Notification } from "../utilities/types.js";
 
 export type NotifierModelView<N extends Notification<T>, T = unknown> = {
 	notification: N;

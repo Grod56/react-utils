@@ -1,5 +1,5 @@
-import { InputModelInteraction, InteractiveModel } from "@mvc-react/mvc";
-import { Notification } from "../utilities/types";
+import type { InputModelInteraction, InteractiveModel } from "@mvc-react/mvc";
+import type { Notification } from "../utilities/types.js";
 
 export type ImageProcessorNotification = Notification<
 	"processing" | "processing_failed" | "processing_success"
