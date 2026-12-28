@@ -41,7 +41,7 @@
 		"test": "jest --passWithNoTests",
 		"test:cov": "jest --passWithNoTests --coverage --coverageReporters='json-summary' --coverageProvider='v8'",
 		"lint:native": "tsc --noEmit",
-		"format": "prettier --write .",
+		"format": "npx prettier --write .",
 		"check:src": "npm run lint:native && npm run test"
 	},
 	"peerDependencies": {

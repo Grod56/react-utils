@@ -12,9 +12,8 @@ export type ReplaceModelViewPropertyType<
 	V extends ModelView = ModelView,
 > = {
 	[A in keyof M]: A extends "modelView"
-		?
-				| ReplacePropertyType<NonNullable<M[A]>, P, T>
-				| Exclude<M[A], NonNullable<M[A]>>
+		? | ReplacePropertyType<NonNullable<M[A]>, P, T>
+			| Exclude<M[A], NonNullable<M[A]>>
 		: M[A];
 };
 
