@@ -1,4 +1,8 @@
-import type { InputModelInteraction, InteractiveModel } from "@mvc-react/mvc";
+import type {
+	InputModelInteraction,
+	InteractiveModel,
+	ModelInteraction,
+} from "@mvc-react/mvc";
 import type { Notification } from "../utilities/types.js";
 
 export type ImageProcessorNotification = Notification<
@@ -12,13 +16,18 @@ export type ImageProcessorModelView = {
 	notification: ImageProcessorNotification | null;
 };
 
-export type ImageProcessorModelInteraction = InputModelInteraction<
-	"PROCESS",
-	{
-		file: File;
-		successCallback?: (processedImage: File, extension?: string) => void;
-	}
->;
+export type ImageProcessorModelInteraction =
+	| InputModelInteraction<
+			"PROCESS",
+			{
+				file: File;
+				successCallback?: (
+					processedImage: File,
+					extension?: string,
+				) => void;
+			}
+	  >
+	| ModelInteraction<"RESET">;
 
 export type ImageProcessorModel = InteractiveModel<
 	ImageProcessorModelView,

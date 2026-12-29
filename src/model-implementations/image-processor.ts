@@ -40,6 +40,9 @@ export function imageProcessorNotifierVIInterface(
 					});
 					return { notification: { type, message } };
 				}
+				case "CLEAR_NOTIFICATION": {
+					return { notification: null };
+				}
 			}
 		},
 	} satisfies ViewInteractionInterface<
@@ -62,8 +65,10 @@ export function useImageProcessor(
 		}>;
 	}>,
 ) {
-	const [processedImage, setProcessedImage] =
-		useState<ImageProcessorModelView["processedImage"]>(null);
+	const defaultProcessedImage = null;
+	const [processedImage, setProcessedImage] = useState<
+		ImageProcessorModelView["processedImage"]
+	>(defaultProcessedImage);
 	const notifier = useNewStatefulInteractiveModel(
 		imageProcessorNotifierVIInterface(options?.statusNotifier),
 	);
@@ -174,6 +179,15 @@ export function useImageProcessor(
 							},
 						});
 					}
+					break;
+				}
+				case "RESET": {
+					await notifier.interact({ type: "CLEAR_NOTIFICATION" });
+					setProcessedImage(defaultProcessedImage);
+					break;
+				}
+				default: {
+					interaction satisfies never;
 				}
 			}
 		},

@@ -38,6 +38,9 @@ export function fileUploaderNotifierVIInterface(
 					});
 					return { notification: { type, message } };
 				}
+				case "CLEAR_NOTIFICATION": {
+					return { notification: null };
+				}
 			}
 		},
 	} satisfies ViewInteractionInterface<
@@ -56,11 +59,14 @@ export function useFileUploader(
 		}>;
 	}>,
 ) {
+	const defaultUploadFileUrl = null;
 	const notifier = useNewStatefulInteractiveModel(
 		fileUploaderNotifierVIInterface(options?.statusNotifier),
 	);
 	const [uploadedFileUrl, setUploadedFileUrl] =
-		useState<FileUploaderModelView["uploadedFileUrl"]>(null);
+		useState<FileUploaderModelView["uploadedFileUrl"]>(
+			defaultUploadFileUrl,
+		);
 	const messages = options?.messages;
 	return {
 		modelView: {
@@ -111,6 +117,15 @@ export function useFileUploader(
 							},
 						});
 					}
+					break;
+				}
+				case "RESET": {
+					await notifier.interact({ type: "CLEAR_NOTIFICATION" });
+					setUploadedFileUrl(defaultUploadFileUrl);
+					break;
+				}
+				default: {
+					interaction satisfies never;
 				}
 			}
 		},

@@ -50,6 +50,8 @@ export function useImageUploader(
 			switch (interaction.type) {
 				case "UPLOAD": {
 					const { file, successCallback } = interaction.input;
+					await fileUploader.interact({ type: "RESET" });
+					await imageProcessor.interact({ type: "RESET" });
 					await imageProcessor.interact({
 						type: "PROCESS",
 						input: {

@@ -3,6 +3,7 @@ import {
 	ViewInteractionInterface,
 } from "@mvc-react/stateful";
 import {
+	NotifierModel,
 	NotifierModelInteraction,
 	NotifierModelView,
 } from "../models/notifier.js";
@@ -23,11 +24,16 @@ export function notifierVIInterface<
 				case "NOTIFY": {
 					return { notification: interaction.input };
 				}
+				case "CLEAR_NOTIFICATION": {
+					return { notification: null };
+				}
 			}
 		},
 	};
 }
 
-export function useNotifier() {
-	return useNewStatefulInteractiveModel(notifierVIInterface());
+export function useNotifier<N extends Notification<T>, T = unknown>() {
+	return useNewStatefulInteractiveModel(
+		notifierVIInterface<N>(),
+	) satisfies NotifierModel<N>;
 }
