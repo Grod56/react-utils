@@ -10,8 +10,7 @@ export type NotifierModelView<N extends Notification<T>, T = unknown> = {
 };
 
 export type NotifierModelInteraction<N extends Notification<T>, T = unknown> =
-	| InputModelInteraction<"NOTIFY", N>
-	| ModelInteraction<"CLEAR_NOTIFICATION">;
+	InputModelInteraction<"NOTIFY", N> | ModelInteraction<"CLEAR_NOTIFICATION">;
 
 export type NotifierModel<
 	N extends Notification<T>,
