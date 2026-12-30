@@ -35,7 +35,7 @@ jobs:
             - name: Build
               uses: ./.github/actions/build
 
-            - name: Set Git credentials ## (npm version now needs this?)
+            - name: Set Git credentials ## npm version now needs this?
               run: |
                   git config user.name "github-actions"
                   git config user.email "github-actions@github.com"
@@ -55,11 +55,9 @@ jobs:
             - name: Publish to npm
               run: npm publish --access public
 
-            - name: Commit and push version update
+            - name: Push version update ## Version auto committed by npm version
               run: |
                   TYPE=${{ inputs.type }}
-                  git add package.json package-lock.json
-                  git commit -m "Update package.json"
                   git push origin ${{ github.event.repository.default_branch }}
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
