@@ -15,7 +15,7 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+github.com/Grod56/react-utils.git"
+		"url": "git+https://github.com/Grod56/react-utils.git"
 	},
 	"license": "MIT",
 	"author": "Garikai Gumbo",
