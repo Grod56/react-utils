@@ -1,7 +1,8 @@
+import React from "react";
 import { StyledModeledComponent } from "@mvc-react/components";
 import { InitializedModel } from "@mvc-react/mvc";
 import { useRef } from "react";
-import { FileSelectorButtonModel } from "../../models/file-selector-button";
+import { FileSelectorButtonModel } from "../../models/file-selector-button.js";
 
 const FileSelectorButton = function ({ model, className, style }) {
 	const {

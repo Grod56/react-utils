@@ -1,6 +1,6 @@
 import { InitializedModel, Model } from "@mvc-react/mvc";
 import { ReactNode } from "react";
-import { FileSelectorModel } from "./file-selector";
+import { FileSelectorModel } from "./file-selector.js";
 
 export type FileSelectorButtonModelView = {
 	fileSelector: InitializedModel<FileSelectorModel>;

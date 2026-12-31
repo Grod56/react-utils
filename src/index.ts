@@ -13,6 +13,7 @@ import {
 	isRemotePath,
 	getSegmentIndex,
 } from "./utilities/miscellaneous.js";
+import FileSelectorButton from "./components/file-selector-button/FileSelectorButton.js";
 import type {
 	MakeOptional,
 	MakeRequired,
@@ -43,6 +44,7 @@ export {
 	getEncodedShareData,
 	isRemotePath,
 	getSegmentIndex,
+	FileSelectorButton,
 	MakeOptional,
 	MakeRequired,
 	Notification,
