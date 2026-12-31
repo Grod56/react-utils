@@ -1,13 +1,12 @@
 import { ImageUploaderModel } from "../models/image-uploader.js";
-import { generateUniqueName } from "../utilities/miscellaneous.js";
 import { useFileUploader } from "./file-uploader.js";
 import { useImageProcessor } from "./image-processor.js";
 
 export function useImageUploader(
 	getPresignedUrl: (
 		fileName: string,
-		folder: string,
 		contentType: string,
+		path?: string,
 	) => Promise<string>,
 	options?: Partial<{
 		imageProcessorOptions: Parameters<typeof useImageProcessor>[0];
@@ -49,7 +48,8 @@ export function useImageUploader(
 		async interact(interaction) {
 			switch (interaction.type) {
 				case "UPLOAD": {
-					const { file, successCallback } = interaction.input;
+					const { file, uploadName, uploadPath, successCallback } =
+						interaction.input;
 					await fileUploader.interact({ type: "RESET" });
 					await imageProcessor.interact({ type: "RESET" });
 					await imageProcessor.interact({
@@ -58,9 +58,9 @@ export function useImageUploader(
 							file,
 							async successCallback(processedImage, extension) {
 								const presignedUrl = await getPresignedUrl(
-									`${generateUniqueName()}${extension ? `.${extension}` : ""}`,
-									"news",
+									`${uploadName}${extension ? `.${extension}` : ""}`,
 									processedImage.type,
+									uploadPath,
 								);
 								await fileUploader.interact({
 									type: "UPLOAD",

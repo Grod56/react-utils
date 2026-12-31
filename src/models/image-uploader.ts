@@ -16,7 +16,12 @@ export type ImageUploaderModelView = Unravel<
 
 export type ImageUploaderModelInteraction = InputModelInteraction<
 	"UPLOAD",
-	{ file: File; successCallback?: (imageUrl: string) => void }
+	{
+		file: File;
+		uploadName?: string;
+		uploadPath?: string;
+		successCallback?: (imageUrl: string) => void;
+	}
 >;
 
 export type ImageUploaderModel = InteractiveModel<
