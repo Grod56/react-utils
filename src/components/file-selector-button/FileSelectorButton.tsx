@@ -38,6 +38,7 @@ const FileSelectorButton = function ({ model, className, style }) {
 				ref={inputRef}
 			/>
 			<button
+				type="button"
 				onClick={() => inputRef.current?.click()}
 				className={className}
 				style={style}
