@@ -178,7 +178,7 @@ export function useImageProcessor(
 									`Failed to process the image. Error: ${JSON.stringify(error)}`,
 							},
 						});
-						console.error(error)
+						console.error(error);
 					}
 					break;
 				}
